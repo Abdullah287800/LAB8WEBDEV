@@ -1,0 +1,125 @@
+============================================================
+BOOKS API DOCUMENTATION (CSE343 - Lab 8)
+============================================================
+
+Base URL: http://localhost:5000
+Data Storage: In-memory array (resets when the server restarts)
+
+------------------------------------------------------------
+BOOK OBJECT STRUCTURE
+------------------------------------------------------------
+{
+  "id": number,          (auto-generated)
+  "title": string,       (required)
+  "author": string,      (required)
+  "year": number,        (optional)
+  "available": boolean   (defaults to true)
+}
+
+Initial Books in Memory:
+- id: 1 | title: "Book1" | author: "mark"     | year: 2006 | available: true
+- id: 2 | title: "Book2" | author: "mohammed" | year: 1992 | available: true
+
+============================================================
+ENDPOINTS
+============================================================
+
+1. GET ALL BOOKS
+------------------------------------------------------------
+Method:      GET
+Endpoint:    /books
+Full URL:    http://localhost:5000/books
+Description: Returns an array of all books currently stored.
+
+Responses:
+- 200 OK
+  [
+    {
+      "id": 1,
+      "title": "Book1",
+      "author": "mark",
+      "year": 2006,
+      "available": true
+    },
+    {
+      "id": 2,
+      "title": "Book2",
+      "author": "mohammed",
+      "year": 1992,
+      "available": true
+    }
+  ]
+
+------------------------------------------------------------
+2. GET ONE BOOK BY ID
+------------------------------------------------------------
+Method:      GET
+Endpoint:    /books/:id
+Full URL:    http://localhost:5000/books/1
+Description: Returns a single book matching the given id.
+
+URL Parameters:
+- id (integer, required): The ID of the book to retrieve.
+
+Responses:
+- 200 OK
+  {
+    "id": 1,
+    "title": "Book1",
+    "author": "mark",
+    "year": 2006,
+    "available": true
+  }
+
+- 404 Not Found
+  Book not found
+
+------------------------------------------------------------
+3. ADD A NEW BOOK
+------------------------------------------------------------
+Method:      POST
+Endpoint:    /books
+Full URL:    http://localhost:5000/books
+Description: Adds a new book. Automatically assigns the next
+             sequential id and sets available to true.
+
+Headers:
+- Content-Type: application/json
+
+Request Body (JSON):
+{
+  "title": "Book3",        (required)
+  "author": "ali",         (required)
+  "year": 2008             (optional)
+}
+
+Responses:
+- 201 Created
+  {
+    "id": 3,
+    "title": "Book3",
+    "author": "ali",
+    "year": 2008,
+    "available": true
+  }
+
+- 400 Bad Request (if body, title, or author is missing)
+  Title and author are required
+
+------------------------------------------------------------
+4. DELETE A BOOK BY ID
+------------------------------------------------------------
+Method:      DELETE
+Endpoint:    /books/:id
+Full URL:    http://localhost:5000/books/1
+Description: Removes the book matching the given id.
+
+URL Parameters:
+- id (integer, required): The ID of the book to delete.
+
+Responses:
+- 200 OK
+  Book deleted
+
+- 404 Not Found
+  Book not found
